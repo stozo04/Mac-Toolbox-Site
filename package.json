@@ -19,7 +19,7 @@
     "sync-tools:check": "node scripts/sync-tools.mjs --check"
   },
   "dependencies": {
-    "astro": "^7.4.13"
+    "astro": "^7.4.14"
   },
   "private": true,
   "devDependencies": {

@@ -1,5 +1,5 @@
 {
-  "version": "0.19.3",
+  "version": "0.21.1",
   "tools": [
     {
       "name": "Scarlet",
@@ -275,6 +275,12 @@
       "name": "Mouse Fixes",
       "category": "Mac",
       "tagline": "Scroll your mouse and trackpad in different directions, and make the mouse wheel faster.",
+      "working": true
+    },
+    {
+      "name": "Windows Manager",
+      "category": "Mac",
+      "tagline": "Snap, fill and restore windows on any display.",
       "working": true
     }
   ]

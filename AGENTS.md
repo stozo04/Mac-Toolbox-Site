@@ -6,7 +6,7 @@ The marketing site for Mac Toolbox, a native macOS app whose code is in `stozo04
 
 - `src/pages/index.astro` - the one page. `src/components/ToolList.astro` - the list of every tool.
 - `src/data/site.ts` - names, links and the counts derived from `src/data/tools.json` and `src/data/extras.json`, with categories sorted by name like the app's tabs.
-- `src/data/extras.json` - hand-kept parts of the app that are not catalog tools (Blank Canvas, Vault); each names an app source file, and `npm run sync-tools:check` fails if the latest release lacks it.
+- `src/data/extras.json` - hand-kept parts of the app that are not catalog tools (AI Models, Blank Canvas, Vault); each names an app source file, and `npm run sync-tools:check` fails if the latest release lacks it.
 - `src/data/tools.json` - generated; never edit by hand. `scripts/sync-tools.mjs` writes it from the app's latest release, `scripts/catalog.mjs` parses the app's Swift catalog and `ToolInput.isImplemented`, `tests/catalog.test.mjs` covers the parser.
 - `src/styles/site.css` - all styles; colors are the custom properties on `:root`, with a light scheme.
 - `src/assets/shots/` - window captures of the real app. `src/assets/videos/` - narrated screen recordings of it with burned-in captions, and their poster frames.

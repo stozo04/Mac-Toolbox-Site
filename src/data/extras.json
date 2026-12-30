@@ -1,6 +1,12 @@
 {
   "tools": [
     {
+      "name": "AI Models",
+      "category": "AI Models",
+      "tagline": "See every AI model found on your Mac, what it does and which apps use it, and gather movable ones in one folder.",
+      "proof": "Sources/Toolbox/AIModels/ModelLibrary.swift"
+    },
+    {
       "name": "Blank Canvas",
       "category": "Images",
       "tagline": "Draw a diagram with labeled shapes, connected arrows and pictures, inside Annotate Screenshot.",

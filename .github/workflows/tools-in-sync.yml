@@ -3,7 +3,7 @@ name: Tool list in sync
 on:
   pull_request:
     branches: [main]
-    paths: ["scripts/**", "src/data/tools.json", ".github/workflows/tools-in-sync.yml"]
+    paths: ["scripts/**", "src/data/tools.json", "src/data/extras.json", ".github/workflows/tools-in-sync.yml"]
   schedule:
     - cron: "17 14 * * 1"
   workflow_dispatch:

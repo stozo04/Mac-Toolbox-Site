@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from "astro";
 import { Image, getImage } from "astro:assets";
 import ToolList from "../components/ToolList.astro";
 import {
@@ -15,65 +16,87 @@ import {
   version,
   workingCount,
 } from "../data/site";
-import trimVideo from "../assets/shots/trim-video.png";
-import trimAudio from "../assets/shots/trim-audio.png";
-import hiddenSettings from "../assets/shots/hidden-settings.png";
-import colorPicker from "../assets/shots/color-picker.png";
-import speedTest from "../assets/shots/speed-test.png";
-import vault from "../assets/shots/vault.png";
 import meeting from "../assets/shots/meeting.png";
+import meetingNotes from "../assets/shots/meeting-notes.png";
 import blankCanvas from "../assets/shots/blank-canvas.png";
+import annotateScreenshot from "../assets/shots/annotate-screenshot.png";
+import aiModels from "../assets/shots/ai-models.png";
+import arrangeCards from "../assets/shots/arrange-cards.png";
+import logs from "../assets/shots/logs.png";
+import meetingDemo from "../assets/videos/meeting-demo.mp4";
+import meetingDemoPoster from "../assets/videos/meeting-demo-poster.png";
+import canvasDemo from "../assets/videos/canvas-demo.mp4";
+import canvasDemoPoster from "../assets/videos/canvas-demo-poster.png";
 import "../styles/site.css";
 
 const title = `${APP_NAME}: the open-source toolkit for your Mac`;
-const description = `${workingCount} small tools in one free Mac app: trim video and audio, shrink and redact images, tidy your Mac. Open source, and it runs on your Mac.`;
+const description = `${workingCount} tools in one free Mac app: transcribe meetings, draw diagrams on a blank canvas, trim video and audio, tidy your Mac. Open source, and it runs on your Mac.`;
 
-const sharePreview = await getImage({ src: trimVideo, width: 1200, format: "png" });
+const sharePreview = await getImage({ src: meeting, width: 1200, format: "png" });
 const pageUrl = new URL("/", Astro.site);
 const sharePreviewUrl = new URL(sharePreview.src, Astro.site);
+
+const poster = async (src: ImageMetadata) => (await getImage({ src, width: src.width, format: "webp" })).src;
+
+const demos = [
+  {
+    name: "Meeting with the Assistant",
+    video: meetingDemo,
+    poster: await poster(meetingDemoPoster),
+    width: meetingDemoPoster.width,
+    height: meetingDemoPoster.height,
+    text: "A hard question comes up, and ChatGPT suggests an answer in purple from the notes you shared. Generate Notes then sums up the call. The interview is fictional.",
+    transcript:
+      "Toolbox can sit in on your meeting, and turn it into a live transcript. Then comes the hard question. How much money did the pilot actually save? Seconds later, the Assistant suggests an answer in purple, drawn from notes you chose to share. Here, that answer is honest: savings weren't measured. You stay in control of what you say. When the call ends, click Generate Notes. Approve the transcript, and ChatGPT writes a summary you can keep.",
+  },
+  {
+    name: "Canvas and Annotate Screenshot",
+    video: canvasDemo,
+    poster: await poster(canvasDemoPoster),
+    width: canvasDemoPoster.width,
+    height: canvasDemoPoster.height,
+    text: "Draw a diagram whose arrows follow the boxes. Then mark up a sample screenshot with an arrow, numbered steps and blur, and export it.",
+    transcript:
+      "Need a quick diagram? Open a blank canvas, and start drawing. Double-click a box to label it. Drag from one box to another to connect them. Move a box, and its arrow follows. Working from a screenshot? Point things out with arrows, number the steps, and blur what you'd rather not share. Then export the finished picture.",
+  },
+];
 
 const showcase = [
   {
     name: "Meeting",
-    image: meeting,
-    alt: "Meeting during a practice interview, with the live transcript and two cards of talking points above it",
-    text: "Transcribe a call on your Mac with Apple's speech engine or NVIDIA's optional models, and keep the transcript, your notes and the history together. Start from a calendar event. Connect ChatGPT and approve what it may see, and it shows private talking points while you speak.",
+    image: meetingNotes,
+    alt: "The notes ChatGPT generated for a fictional interview, above the space for your own notes",
+    text: "Transcribe a call on your Mac with Apple's speech engine or NVIDIA's optional models, and keep the transcript, your notes and the history together. Start from an event in the next 48 hours of a calendar on your Mac, or from an ad hoc call. Connect ChatGPT and approve what it may see, and it shows private talking points while you speak.",
+  },
+  {
+    name: "Blank Canvas",
+    image: blankCanvas,
+    alt: "A release workflow diagram on Blank Canvas, with labeled boxes joined by one-way and two-way arrows",
+    text: "Draw a diagram in Annotate Screenshot: labeled boxes and ellipses, one-way or two-way arrows that stay attached as you move shapes, and pictures you paste or drop in. Pan and zoom in any direction, work in full screen, and Save Canvas keeps an editable copy in Downloads.",
   },
   {
     name: "Annotate Screenshot",
-    image: blankCanvas,
-    alt: "Annotate Screenshot on a blank canvas with a release workflow diagram of boxes joined by arrows",
-    text: "Mark up a screenshot with arrows, shapes, numbered steps and text, or start a blank canvas for a quick diagram. Arrows stay attached as you move shapes around, and Save Canvas keeps an editable copy in Downloads.",
+    image: annotateScreenshot,
+    alt: "A sample bike order marked up in Annotate Screenshot, with an arrow, two numbered steps and the delivery details blurred",
+    text: "Open, paste or capture a picture and explain it: arrows, numbered steps, text and highlights. Blur or pixelate what you'd rather not share, crop the rest, and export a PNG or JPEG to Downloads. Your original stays untouched.",
   },
   {
-    name: "Trim Audio",
-    image: trimAudio,
-    alt: "Trim Audio showing a waveform with the middle section selected between two handles",
-    text: "Drag the handles on the waveform to keep the part you want, add a fade in or out, and hear it before you save. Save in the same format or as MP3, M4A, WAV, FLAC or AIFF.",
+    name: "AI Models",
+    image: aiModels,
+    alt: "The AI Models page, with its central folder and a card for each model showing what it does, its version and which app uses it",
+    text: "A central place to see and organize your local AI models. Each card's Used by row names the apps Toolbox found relying on that model, next to what it does, where it lives and its version. Move the ones that can move into one folder, and each leaves a link behind so its apps keep working.",
   },
   {
-    name: "Hidden Settings",
-    image: hiddenSettings,
-    alt: "Hidden Settings with switches for the Dock, Finder, screenshots and files",
-    text: "Switch on the macOS settings that aren't in System Settings: a faster Dock, hidden files, the screenshot format and where screenshots go. A reset arrow appears beside anything you change.",
+    name: "Arrange it your way",
+    image: arrangeCards,
+    alt: "The Mac page with its tool cards rearranged so that Wi-Fi Password and QR comes first",
+    text: "Drag a tool's card onto another to put it there. Toolbox remembers the order on All and on each category page, and Reset Card Order puts a page back as it was.",
   },
   {
-    name: "Color Picker",
-    image: colorPicker,
-    alt: "Color Picker with its Pick, Palette from Image and Contrast tabs",
-    text: "Pick any pixel on screen and copy it as HEX, rgb(), hsl(), OKLCH, SwiftUI or the nearest Tailwind color. It also pulls the main colors out of an image and checks text contrast.",
-  },
-  {
-    name: "Network Speed Test",
-    image: speedTest,
-    alt: "Network Speed Test with a download gauge, upload, responsiveness and latency",
-    text: "Measure download, upload, responsiveness and latency with Apple's own network test, and keep a history so you can compare rooms or times of day.",
-  },
-  {
-    name: "Vault",
-    image: vault,
-    alt: "The Vault page showing a vault door and a form to create a password",
-    text: "A password-protected library for private photos and videos, kept in an AES-256 encrypted disk image. Search them by what they show or say, with a model that runs on your Mac.",
+    name: "Logs",
+    image: logs,
+    alt: "The Logs page with ten sample events, counts by severity, and the details of a trim that failed for lack of space",
+    text: "When something goes wrong, see what happened. Filter by time, severity or status, and open an event for its details. The log is kept on your Mac for 90 days, and nothing is sent unless you choose Create GitHub Issue.",
   },
 ];
 ---
@@ -90,7 +113,10 @@ const showcase = [
     <meta property="og:type" content="website" />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={sharePreviewUrl} />
-    <meta property="og:image:alt" content="The Trim Video tool with a clip loaded and part of its filmstrip selected" />
+    <meta
+      property="og:image:alt"
+      content="Meeting during a practice interview, with the live transcript and two cards of talking points above it"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={pageUrl} />
     <meta name="color-scheme" content="dark light" />
@@ -114,7 +140,7 @@ const showcase = [
         <p class="eyebrow">Free and open source · macOS 14 or later · Apple silicon</p>
         <h1>One app for the small jobs on your Mac.</h1>
         <p class="lede">
-          Trim a video, shrink a folder of photos, black out part of a screenshot, keep your Mac awake. {workingCount}{" "}
+          Transcribe a meeting, sketch a diagram on a blank canvas, trim a video, keep your Mac awake. {workingCount}{" "}
           tools work today and {openCount} more are waiting for someone to build them.
         </p>
         <div class="actions">
@@ -130,15 +156,15 @@ const showcase = [
         </p>
         <figure class="window">
           <Image
-            src={trimVideo}
-            alt="Trim Video with a clip loaded, the middle of the filmstrip selected between two handles"
+            src={meeting}
+            alt="Meeting during a practice interview, with the live transcript and two cards of talking points above it"
             widths={[600, 900, 1200]}
             sizes="(min-width: 1040px) 1000px, 100vw"
             loading="eager"
           />
           <figcaption>
-            Trim Video: drag the handles on the filmstrip, play the selection, save a copy. The video isn't re-encoded
-            whenever the format allows.
+            Meeting: a live transcript of the call on your Mac, with private talking points from the optional ChatGPT
+            Assistant.
           </figcaption>
         </figure>
       </section>
@@ -159,6 +185,37 @@ const showcase = [
         <div>
           <strong>$0</strong>
           <span>MIT licensed</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="demos-title">
+        <h2 id="demos-title">Watch it work</h2>
+        <p class="section-lede">Real recordings of the app with sample data, shortened, with an AI-generated voice.</p>
+        <div class="demos">
+          {demos.map((demo) => (
+            <figure class="demo">
+              <video
+                class="shot"
+                controls
+                playsinline
+                preload="none"
+                poster={demo.poster}
+                width={demo.width}
+                height={demo.height}
+                aria-label={`${demo.name}, a narrated video with captions`}
+              >
+                <source src={demo.video} type="video/mp4" />
+              </video>
+              <figcaption>
+                <h3>{demo.name}</h3>
+                <p>{demo.text}</p>
+                <details>
+                  <summary>Read the narration</summary>
+                  <p>{demo.transcript}</p>
+                </details>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
@@ -183,10 +240,12 @@ const showcase = [
       </section>
 
       <section id="tools" aria-labelledby="tools-title">
-        <h2 id="tools-title">All {tools.length} tools</h2>
+        <h2 id="tools-title">
+          All {tools.length} tools: {workingCount} work today, {openCount} not built yet
+        </h2>
         <p class="section-lede">
-          This list is read from the catalog inside the latest release of the app. A filled dot works today. A hollow
-          dot is in the app but not built yet, and links to the brief for whoever wants to build it.
+          This list comes from the latest release of the app, plus its other pages and modes. A filled dot works today.
+          A hollow dot is in the app but not built yet, and links to the brief for whoever wants to build it.
         </p>
         <ToolList />
       </section>
@@ -216,8 +275,8 @@ const showcase = [
           </li>
           <li>
             The app keeps its own log of warnings and errors on your Mac, and its Logs page shows it. Nothing is sent
-            anywhere: Create GitHub Issue only opens a filled-in issue in your browser, and nothing leaves until you
-            submit it there. The log never holds file contents, passwords, tokens or your account name.
+            unless you choose Create GitHub Issue, which opens a filled-in issue on GitHub in your browser for you to
+            review and submit. The log never holds file contents, passwords, tokens or your account name.
           </li>
         </ul>
       </section>

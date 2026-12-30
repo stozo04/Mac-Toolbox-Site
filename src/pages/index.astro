@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from "astro";
 import { Image, getImage } from "astro:assets";
 import ToolList from "../components/ToolList.astro";
 import {
@@ -18,6 +19,12 @@ import {
 import meeting from "../assets/shots/meeting.png";
 import meetingCalendar from "../assets/shots/meeting-calendar.png";
 import blankCanvas from "../assets/shots/blank-canvas.png";
+import annotateScreenshot from "../assets/shots/annotate-screenshot.png";
+import logs from "../assets/shots/logs.png";
+import meetingDemo from "../assets/videos/meeting-demo.mp4";
+import meetingDemoPoster from "../assets/videos/meeting-demo-poster.png";
+import canvasDemo from "../assets/videos/canvas-demo.mp4";
+import canvasDemoPoster from "../assets/videos/canvas-demo-poster.png";
 import "../styles/site.css";
 
 const title = `${APP_NAME}: the open-source toolkit for your Mac`;
@@ -26,6 +33,27 @@ const description = `${workingCount} tools in one free Mac app: transcribe meeti
 const sharePreview = await getImage({ src: meeting, width: 1200, format: "png" });
 const pageUrl = new URL("/", Astro.site);
 const sharePreviewUrl = new URL(sharePreview.src, Astro.site);
+
+const poster = async (src: ImageMetadata) => (await getImage({ src, width: src.width, format: "webp" })).src;
+
+const demos = [
+  {
+    name: "Meeting with the Assistant",
+    video: meetingDemo,
+    poster: await poster(meetingDemoPoster),
+    width: meetingDemoPoster.width,
+    height: meetingDemoPoster.height,
+    text: "A hard question comes up, and ChatGPT suggests an answer in purple from the notes you shared. Generate Notes then sums up the call. The interview is fictional.",
+  },
+  {
+    name: "Canvas and Annotate Screenshot",
+    video: canvasDemo,
+    poster: await poster(canvasDemoPoster),
+    width: canvasDemoPoster.width,
+    height: canvasDemoPoster.height,
+    text: "Draw a diagram whose arrows follow the boxes. Then mark up a sample screenshot with an arrow, numbered steps and blur, and export it.",
+  },
+];
 
 const showcase = [
   {
@@ -38,7 +66,19 @@ const showcase = [
     name: "Blank Canvas",
     image: blankCanvas,
     alt: "A release workflow diagram on Blank Canvas, with labeled boxes joined by one-way and two-way arrows",
-    text: "Draw a diagram in Annotate Screenshot: labeled boxes and ellipses, one-way or two-way arrows that stay attached as you move shapes, and pictures you paste or drop in. Pan and zoom in any direction, work in full screen, and Save Canvas keeps an editable copy in Downloads. It also marks up screenshots with arrows, numbered steps, text and blur.",
+    text: "Draw a diagram in Annotate Screenshot: labeled boxes and ellipses, one-way or two-way arrows that stay attached as you move shapes, and pictures you paste or drop in. Pan and zoom in any direction, work in full screen, and Save Canvas keeps an editable copy in Downloads.",
+  },
+  {
+    name: "Annotate Screenshot",
+    image: annotateScreenshot,
+    alt: "A sample bike order marked up in Annotate Screenshot, with an arrow, two numbered steps and the delivery details blurred",
+    text: "Open, paste or capture a picture and explain it: arrows, numbered steps, text and highlights. Blur or pixelate what you'd rather not share, crop the rest, and export a PNG or JPEG to Downloads. Your original stays untouched.",
+  },
+  {
+    name: "Logs",
+    image: logs,
+    alt: "The Logs page with ten sample events, counts by severity, and the details of a trim that failed for lack of space",
+    text: "When something goes wrong, see what happened. Filter by time, severity or status, and open an event for its details. The log is kept on your Mac for 90 days, and nothing is sent anywhere unless you submit an issue yourself.",
   },
 ];
 ---
@@ -127,6 +167,33 @@ const showcase = [
         <div>
           <strong>$0</strong>
           <span>MIT licensed</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="demos-title">
+        <h2 id="demos-title">Watch it work</h2>
+        <p class="section-lede">Real recordings of the app with sample data, shortened, with an AI-generated voice.</p>
+        <div class="demos">
+          {demos.map((demo) => (
+            <figure class="demo">
+              <video
+                class="shot"
+                controls
+                playsinline
+                preload="none"
+                poster={demo.poster}
+                width={demo.width}
+                height={demo.height}
+                aria-label={`${demo.name}, a narrated video with captions`}
+              >
+                <source src={demo.video} type="video/mp4" />
+              </video>
+              <figcaption>
+                <h3>{demo.name}</h3>
+                <p>{demo.text}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 

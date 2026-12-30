@@ -17,10 +17,11 @@ import {
   workingCount,
 } from "../data/site";
 import meeting from "../assets/shots/meeting.png";
-import meetingCalendar from "../assets/shots/meeting-calendar.png";
+import meetingNotes from "../assets/shots/meeting-notes.png";
 import blankCanvas from "../assets/shots/blank-canvas.png";
 import annotateScreenshot from "../assets/shots/annotate-screenshot.png";
 import aiModels from "../assets/shots/ai-models.png";
+import arrangeCards from "../assets/shots/arrange-cards.png";
 import logs from "../assets/shots/logs.png";
 import meetingDemo from "../assets/videos/meeting-demo.mp4";
 import meetingDemoPoster from "../assets/videos/meeting-demo-poster.png";
@@ -45,6 +46,8 @@ const demos = [
     width: meetingDemoPoster.width,
     height: meetingDemoPoster.height,
     text: "A hard question comes up, and ChatGPT suggests an answer in purple from the notes you shared. Generate Notes then sums up the call. The interview is fictional.",
+    transcript:
+      "Toolbox can sit in on your meeting, and turn it into a live transcript. Then comes the hard question. How much money did the pilot actually save? Seconds later, the Assistant suggests an answer in purple, drawn from notes you chose to share. Here, that answer is honest: savings weren't measured. You stay in control of what you say. When the call ends, click Generate Notes. Approve the transcript, and ChatGPT writes a summary you can keep.",
   },
   {
     name: "Canvas and Annotate Screenshot",
@@ -53,14 +56,16 @@ const demos = [
     width: canvasDemoPoster.width,
     height: canvasDemoPoster.height,
     text: "Draw a diagram whose arrows follow the boxes. Then mark up a sample screenshot with an arrow, numbered steps and blur, and export it.",
+    transcript:
+      "Need a quick diagram? Open a blank canvas, and start drawing. Double-click a box to label it. Drag from one box to another to connect them. Move a box, and its arrow follows. Working from a screenshot? Point things out with arrows, number the steps, and blur what you'd rather not share. Then export the finished picture.",
   },
 ];
 
 const showcase = [
   {
     name: "Meeting",
-    image: meetingCalendar,
-    alt: "Meeting's Calendar page with a sample interview in the next 48 hours and the synced calendar settings",
+    image: meetingNotes,
+    alt: "The notes ChatGPT generated for a fictional interview, above the space for your own notes",
     text: "Transcribe a call on your Mac with Apple's speech engine or NVIDIA's optional models, and keep the transcript, your notes and the history together. Start from an event in the next 48 hours of a calendar on your Mac, or from an ad hoc call. Connect ChatGPT and approve what it may see, and it shows private talking points while you speak.",
   },
   {
@@ -78,14 +83,20 @@ const showcase = [
   {
     name: "AI Models",
     image: aiModels,
-    alt: "The AI Models page, with a central folder at the top and a card for each model showing what it does, its version and which app uses it",
-    text: "A central place to see and organize your local AI models. Learn what each one does, where it lives, how big it is and which apps use it. Move the ones that can move into one folder, and each leaves a link behind so its apps keep working.",
+    alt: "The AI Models page, with its central folder and a card for each model showing what it does, its version and which app uses it",
+    text: "A central place to see and organize your local AI models. See which apps rely on each one, so you know what needs it, along with what it does, where it lives and its version. Move the ones that can move into one folder, and each leaves a link behind so its apps keep working.",
+  },
+  {
+    name: "Arrange it your way",
+    image: arrangeCards,
+    alt: "The Mac page with its tool cards rearranged so that Wi-Fi Password and QR comes first",
+    text: "Drag a tool's card onto another to put it there. Toolbox remembers the order on every page separately, and Reset Card Order puts a page back as it was.",
   },
   {
     name: "Logs",
     image: logs,
     alt: "The Logs page with ten sample events, counts by severity, and the details of a trim that failed for lack of space",
-    text: "When something goes wrong, see what happened. Filter by time, severity or status, and open an event for its details. The log is kept on your Mac for 90 days, and nothing is sent anywhere unless you submit an issue yourself.",
+    text: "When something goes wrong, see what happened. Filter by time, severity or status, and open an event for its details. The log is kept on your Mac for 90 days, and nothing is sent unless you choose Create GitHub Issue.",
   },
 ];
 ---
@@ -186,7 +197,6 @@ const showcase = [
               <video
                 class="shot"
                 controls
-                playsinline
                 preload="none"
                 poster={demo.poster}
                 width={demo.width}
@@ -198,6 +208,10 @@ const showcase = [
               <figcaption>
                 <h3>{demo.name}</h3>
                 <p>{demo.text}</p>
+                <details>
+                  <summary>Read the narration</summary>
+                  <p>{demo.transcript}</p>
+                </details>
               </figcaption>
             </figure>
           ))}
@@ -229,8 +243,8 @@ const showcase = [
           All {tools.length} tools: {workingCount} work today, {openCount} not built yet
         </h2>
         <p class="section-lede">
-          This list is read from the latest release of the app, with its tabs in the same order. A filled dot works
-          today. A hollow dot is in the app but not built yet, and links to the brief for whoever wants to build it.
+          This list comes from the latest release of the app, plus its other pages and modes. A filled dot works today.
+          A hollow dot is in the app but not built yet, and links to the brief for whoever wants to build it.
         </p>
         <ToolList />
       </section>
@@ -260,8 +274,8 @@ const showcase = [
           </li>
           <li>
             The app keeps its own log of warnings and errors on your Mac, and its Logs page shows it. Nothing is sent
-            anywhere: Create GitHub Issue only opens a filled-in issue in your browser, and nothing leaves until you
-            submit it there. The log never holds file contents, passwords, tokens or your account name.
+            unless you choose Create GitHub Issue, which opens a filled-in issue on GitHub in your browser for you to
+            review and submit. The log never holds file contents, passwords, tokens or your account name.
           </li>
         </ul>
       </section>

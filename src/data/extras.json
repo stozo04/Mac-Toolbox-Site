@@ -13,6 +13,12 @@
       "proof": "Sources/Toolbox/Tools/Images/AnnotateScreenshot/BlankCanvas.swift"
     },
     {
+      "name": "Meeting",
+      "category": "Meeting",
+      "tagline": "Transcribe a call on your Mac, with notes and an optional ChatGPT Assistant.",
+      "proof": "Sources/Toolbox/Meeting/MeetingView.swift"
+    },
+    {
       "name": "Vault",
       "category": "Vault",
       "tagline": "A password-protected, encrypted library for private photos and videos.",

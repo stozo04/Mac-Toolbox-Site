@@ -19,8 +19,11 @@ if (fromIndex >= 0 && !localCheckout) throw new Error("--from needs the path of 
 
 const githubToken = process.env.GITHUB_TOKEN;
 
+class MissingFile extends Error {}
+
 async function fetchOk(url, headers = {}) {
   const response = await fetch(url, { headers });
+  if (response.status === 404) throw new MissingFile(`Not found: ${url}`);
   if (!response.ok) throw new Error(`Could not fetch ${url}: HTTP ${response.status}`);
   return response;
 }
@@ -38,7 +41,14 @@ async function latestReleaseTag() {
 const releaseTag = localCheckout ? undefined : await latestReleaseTag();
 
 async function readAppFile(relativePath) {
-  if (localCheckout) return readFile(path.join(localCheckout, relativePath), "utf8");
+  if (localCheckout) {
+    try {
+      return await readFile(path.join(localCheckout, relativePath), "utf8");
+    } catch (error) {
+      if (error.code === "ENOENT") throw new MissingFile(`Not found: ${relativePath}`);
+      throw error;
+    }
+  }
   return (await fetchOk(`https://raw.githubusercontent.com/${APP_REPO}/${releaseTag}/${relativePath}`)).text();
 }
 
@@ -51,7 +61,8 @@ const extras = JSON.parse(await readFile(EXTRAS, "utf8")).tools;
 for (const extra of extras) {
   try {
     await readAppFile(extra.proof);
-  } catch {
+  } catch (error) {
+    if (!(error instanceof MissingFile)) throw error;
     console.error(`${extra.name} is listed in src/data/extras.json, but the app has no ${extra.proof}.`);
     process.exit(1);
   }

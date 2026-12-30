@@ -1,0 +1,16 @@
+{
+  "tools": [
+    {
+      "name": "Blank Canvas",
+      "category": "Images",
+      "tagline": "Draw a diagram with labeled shapes, connected arrows and pictures, inside Annotate Screenshot.",
+      "proof": "Sources/Toolbox/Tools/Images/AnnotateScreenshot/BlankCanvas.swift"
+    },
+    {
+      "name": "Vault",
+      "category": "Vault",
+      "tagline": "A password-protected, encrypted library for private photos and videos.",
+      "proof": "Sources/Toolbox/Vault/VaultLibraryView.swift"
+    }
+  ]
+}

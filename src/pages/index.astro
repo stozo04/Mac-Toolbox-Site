@@ -21,6 +21,7 @@ import hiddenSettings from "../assets/shots/hidden-settings.png";
 import colorPicker from "../assets/shots/color-picker.png";
 import speedTest from "../assets/shots/speed-test.png";
 import vault from "../assets/shots/vault.png";
+import meeting from "../assets/shots/meeting.png";
 import "../styles/site.css";
 
 const title = `${APP_NAME}: the open-source toolkit for your Mac`;
@@ -31,6 +32,12 @@ const pageUrl = new URL("/", Astro.site);
 const sharePreviewUrl = new URL(sharePreview.src, Astro.site);
 
 const showcase = [
+  {
+    name: "Meeting",
+    image: meeting,
+    alt: "Meeting during a practice interview, with the live transcript and two cards of talking points above it",
+    text: "Transcribe a call on your Mac with Apple's speech engine or NVIDIA's optional models, and keep the transcript, your notes and the history together. Start from a calendar event. Connect ChatGPT and approve what it may see, and it shows private talking points while you speak.",
+  },
   {
     name: "Trim Audio",
     image: trimAudio,
@@ -193,6 +200,12 @@ const showcase = [
             finished downloads to your Google Drive folder), Network Speed Test, the Vault's one-time download of its
             search model, Media Info's Open in Maps, which hands a video's location to Apple Maps when you click it, and
             the Get buttons for Folio and Scarlet, which open their download pages on GitHub.
+          </li>
+          <li>
+            Meeting transcribes on your Mac, and the microphone and call audio stay there. Three extras use the
+            internet, and each waits until you choose it: the ChatGPT Assistant, which gets the sources you approve and
+            the call's text while it is on, and the transcript each time you approve Generate Notes; downloading
+            NVIDIA's speech models; and signing in to Google Calendar directly.
           </li>
           <li>
             The app keeps its own log of warnings and errors on your Mac, and its Logs page shows it. Nothing is sent

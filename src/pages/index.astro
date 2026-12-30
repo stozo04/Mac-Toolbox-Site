@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from "astro";
 import { Image, getImage } from "astro:assets";
+import Analytics from "@vercel/analytics/astro";
 import ToolList from "../components/ToolList.astro";
 import {
   APP_NAME,
@@ -120,6 +121,7 @@ const showcase = [
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={pageUrl} />
     <meta name="color-scheme" content="dark light" />
+    <Analytics />
   </head>
   <body>
     <header class="nav">

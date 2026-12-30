@@ -1,5 +1,5 @@
 {
-  "version": "0.28.0",
+  "version": "0.29.0",
   "tools": [
     {
       "name": "Scarlet",
@@ -184,7 +184,7 @@
     {
       "name": "Annotate Screenshot",
       "category": "Images",
-      "tagline": "Add arrows, boxes, numbers and text to a screenshot.",
+      "tagline": "Mark up a screenshot or draw on a blank canvas.",
       "working": true
     },
     {

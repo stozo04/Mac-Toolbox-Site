@@ -35,11 +35,13 @@ npm run sync-tools -- --from ../Mac-Toolbox # read a local checkout instead
 npm run sync-tools:check                    # fail if the file is behind the app
 ```
 
+`src/data/extras.json` adds parts of the app that are not catalog tools, such as Blank Canvas inside Annotate Screenshot and the Vault page. It is kept by hand, and each entry names an app source file: the check fails if the latest release no longer has it.
+
 The "Tool list in sync" workflow runs the check every Monday and on pull requests that touch the script, and fails when a newer release is out.
 
 ## Screenshots
 
-Every image in `src/assets/shots/` is a window capture of the real app (1200 x 760) using sample files. Never use a mock-up, and keep personal files, folder names and network names out of frame.
+Every image in `src/assets/shots/` is a window capture of the real app (about 1200 x 760) using sample files, taken from the current release so the tab bar matches the app. Never use a mock-up, and keep personal files, folder names and network names out of frame.
 
 ## Deploys
 

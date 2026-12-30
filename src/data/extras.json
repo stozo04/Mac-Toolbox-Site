@@ -19,6 +19,18 @@
       "proof": "Sources/Toolbox/Meeting/MeetingView.swift"
     },
     {
+      "name": "Assistant",
+      "category": "Meeting",
+      "tagline": "Suggests answers during a call through your ChatGPT account, from notes you chose to share.",
+      "proof": "Sources/Toolbox/Meeting/MeetingLiveAssistant.swift"
+    },
+    {
+      "name": "Calendar Sync",
+      "category": "Meeting",
+      "tagline": "Start a meeting from an event on your calendar. Read only.",
+      "proof": "Sources/Toolbox/Meeting/MeetingCalendar.swift"
+    },
+    {
       "name": "Vault",
       "category": "Vault",
       "tagline": "A password-protected, encrypted library for private photos and videos.",

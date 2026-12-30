@@ -19,6 +19,7 @@
     "sync-tools:check": "node scripts/sync-tools.mjs --check"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "astro": "^7.5.3"
   },
   "private": true,

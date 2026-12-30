@@ -3,7 +3,7 @@
     {
       "name": "AI Models",
       "category": "AI Models",
-      "tagline": "See every AI model found on your Mac, what it does and which apps use it, and gather movable ones in one folder.",
+      "tagline": "A central place to see and organize your local AI models.",
       "proof": "Sources/Toolbox/AIModels/ModelLibrary.swift"
     },
     {
